@@ -1,0 +1,52 @@
+﻿@model IEnumerable<BonyanChatbot.Models.User>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Bonyan Chatbot - Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #1a1a1a; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: #2a2a2a; padding: 40px; border-radius: 12px; border-top: 4px solid #C85232; width: 400px; }
+        h2 { color: #C85232; margin-bottom: 5px; }
+        p { color: #aaa; font-size: 13px; margin-bottom: 25px; }
+        select { width: 100%; padding: 12px; background: #333; border: 1px solid #555; border-radius: 8px; color: white; font-size: 15px; margin-bottom: 20px; }
+        button { width: 100%; padding: 13px; background: #C85232; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        button:hover { background: #a64226; }
+        .remove-note { color: #F2B756; font-size: 11px; text-align: center; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Bonyan Chatbot</h2>
+        <!-- REMOVE WHEN MOVING TO MAIN PROJECT -->
+        <p>Test Mode — Select a user to simulate login</p>
+        <select id="userSelect">
+            <option value="">-- Select a user --</option>
+            @foreach (var user in Model)
+            {
+                <option value="@user.UserId|@user.EmployeeId|@user.Role">
+                    @user.Employee.FirstName @user.Employee.LastName — @user.Role
+                </option>
+            }
+        </select>
+        <button onclick="startChat()">Start Chat</button>
+        <p class="remove-note">⚠ REMOVE THIS SELECTOR WHEN MOVING TO MAIN PROJECT</p>
+        <!-- REMOVE WHEN MOVING TO MAIN PROJECT -->
+    </div>
+
+    <script>
+        function startChat() {
+            const selected = document.getElementById('userSelect').value;
+            if (!selected) { alert('Please select a user first'); return; }
+            const parts = selected.split('|');
+            const userId = parts[0];
+            const employeeId = parts[1];
+            const role = parts[2];
+            window.location.href = `/Ai/Chat?userId=${userId}&employeeId=${employeeId}&role=${role}`;
+        }
+    </script>
+</body>
+</html>
